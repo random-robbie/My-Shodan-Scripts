@@ -40,6 +40,7 @@ Every Shodan query used by these scripts is listed in [queries.md](queries.md) s
 |---|---|
 | `Confluence/confluence.py` | Searches Shodan for Confluence and tests the LFI/RCE via the `/rest/tinymce/1/macro/preview` endpoint; found hosts are saved to `cfg/Confluence.cfg`. |
 | `Jira/jira.py` | Searches Shodan for Jira servers (`http.component:jira`) and tests the Jira SSRF. |
+| `Jira/jira-lfi.py` | Searches Shodan for Jira servers (`http.component:jira`) and tests the CVE-2026-21606/21607 unauthenticated file read — a double-encoded `..%252f` traversal through the legacy jQuery provider under `/download`, which serves files from the Jira web application (WEB-INF included) without credentials. Found hosts are saved to `cfg/jira-lfi.cfg`. |
 | `Jenkins/jenkins.py` | Searches Shodan for Jenkins servers (`x-jenkins 200`) and checks for vulnerable instances. |
 | `SonarQube/sonar.py` | Searches Shodan for SonarQube instances by favicon hash and checks which ones require no login. |
 | `Kibana/kib.py` | Searches Shodan for Kibana (`http.component:"kibana" port:"443"`). |

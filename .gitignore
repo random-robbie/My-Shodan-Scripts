@@ -1,0 +1,2 @@
+# Python bytecode from running the scripts (they all import common.py)
+__pycache__/

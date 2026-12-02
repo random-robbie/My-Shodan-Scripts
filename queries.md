@@ -29,6 +29,7 @@ python3 docker/docker.py
 | `Jaspersoft/jasper.py` | `title:"TIBCO Jaspersoft:" port:"443" 1970"` |
 | `Jenkins/jenkins.py` | `x-jenkins 200` |
 | `Jira/jira.py` | `http.component:jira` |
+| `Jira/jira-lfi.py` | `http.component:jira` |
 | `jupyter/jupyter.py` | `product:"Jupyter Notebook"` |
 | `Kibana/kib.py` | `http.component:"kibana" port:"443" -country:cn,fr,se,es,sg` |
 | `kubernetes/kubernetes.py` | `ssl:"company x"` — replace with the target company name |
