@@ -17,8 +17,10 @@ python3 docker/docker.py
 
 | Script | Shodan query |
 |---|---|
+| `AntiFox/antifox.py` | `http.html:"AI 驱动的自主渗透测试平台"` (AntiFox description) and `"realm=\"antifox` |
 | `artex/artex.py` | `http.html:"3aC1db3gGU08O4UHbAt4J"` (backdoored build) and `port:8787 http.html:"ARTEX"` (all ARTEX consoles) |
 | `cairn/cairn.py` | `http.html:"reason-chip-running"` (current UI build) and `http.title:"Cairn" http.html:"cytoscape"` (all Cairn servers — bare `title:"Cairn"` also matches cairn.info) |
+| `CyberStrikeAI/cyberstrikeai.py` | `http.title:"CyberStrikeAI"`, `http.favicon.hash:-1349384020,-1149488178,-1389405690`, `http.html:"brand-wordmark__core"` (renamed builds), `ssl.cert.subject.cn:"CyberStrikeAI"` and `"realm=\"cyberstrikeai` |
 | `Confluence/confluence.py` | `confluence` |
 | `docker/docker.py` | `port:2375 product:"Docker"` |
 | `etcd/etcd.py` | `port:"2379" product:"etcd"` |
@@ -41,9 +43,11 @@ python3 docker/docker.py
 | `Nuxeo/nux.py` | `/nuxeo/ country:"US" port:"443"` |
 | `ollama/ollama.py` | `port:11434 http.html:"Ollama is running" country:"US"` |
 | `oodo/oodo.py` | `title:"odoo"` |
+| `opencode/opencode.py` | `port:4096 http.html:"opencode"` and `port:4096 http.title:"OpenCode"` |
 | `openwebui/openwebui.py` | `http.title:"Open WebUI"` |
 | `op5/op5.py` | `title:"op5"` |
 | `openfire/openfire.py` | `title:"Openfire Admin Console"` |
+| `PentAGI/pentagi.py` | `http.title:"PentAGI"`, `http.favicon.hash:-1596753120`, `ssl.cert.issuer.cn:"PentAGI CA"` and `"realm=\"pentagi` |
 | `portainer/portainer.py` | `http.title:"Portainer"` |
 | `rabbitmq/rabbitmq.py` | `product:"RabbitMQ" port:"15672"` |
 | `ray/ray.py` | `port:8265 http.title:"Ray"` |
@@ -74,6 +78,7 @@ python3 docker/docker.py
 | `dvr/dvr-login.py` | `html:"/login.rsp"` |
 | `gsoap/gsoap.py` | `gSOAP/2.8 country:us` |
 | `grafanads/grafana-ds.py` | `title:"Grafana"` |
+| `Hermes/hermes.py` | `http.title:"Hermes Agent" port:9119` and `http.server:"HermesWebUI"` (port 8878) |
 | `harbor/harbor.py` | `http.title:"Harbor"` |
 | `metabase/metabase.py` | `http.title:"Metabase"` |
 | `NetSuveillance/netsuv.py` | `title:"NETSurveillance WEB"` |
