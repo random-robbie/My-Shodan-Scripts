@@ -23,7 +23,9 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from common import get_api_key, open_output
 
-API_KEY = get_api_key()
+# Optionally hardcode your Shodan API key here, or leave empty to use $SHODAN_API_KEY
+API_KEY = ""
+API_KEY = get_api_key(API_KEY)
 SEARCH_FOR = 'title:"F460" "Mini web server 1.0 ZTE corp 2005" port:"80"'
 FILE = "/web_shell_cmd.gch"
 session = requests.Session()

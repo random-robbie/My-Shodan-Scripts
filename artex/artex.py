@@ -36,7 +36,9 @@ import requests
 import urllib3
 
 # Configuration
-API_KEY = get_api_key()
+# Optionally hardcode your Shodan API key here, or leave empty to use $SHODAN_API_KEY
+API_KEY = ""
+API_KEY = get_api_key(API_KEY)
 BACKDOOR_BUILD_ID = "3aC1db3gGU08O4UHbAt4J"
 # Consoles serving the backdoored build: the build ID appears in the HTML of
 # every page the backdoored console serves, so Shodan indexes it.

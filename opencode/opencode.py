@@ -30,7 +30,9 @@ from requests.packages.urllib3.exceptions import InsecureRequestWarning
 requests.packages.urllib3.disable_warnings(InsecureRequestWarning)
 
 # Configuration
-API_KEY = get_api_key()
+# Optionally hardcode your Shodan API key here, or leave empty to use $SHODAN_API_KEY
+API_KEY = ""
+API_KEY = get_api_key(API_KEY)
 SEARCHES = [
     ("api body on port 4096", 'port:4096 http.html:"opencode"'),
     ("page title on port 4096", 'port:4096 http.title:"OpenCode" -hostname:opencode.ai -hostname:docs.opencode.ai'),

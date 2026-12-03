@@ -32,7 +32,9 @@ from requests.packages.urllib3.exceptions import InsecureRequestWarning
 requests.packages.urllib3.disable_warnings(InsecureRequestWarning)
 
 # Configuration
-API_KEY = get_api_key()
+# Optionally hardcode your Shodan API key here, or leave empty to use $SHODAN_API_KEY
+API_KEY = ""
+API_KEY = get_api_key(API_KEY)
 SEARCHES = [
     ("page title", 'http.title:"PentAGI" -http.title:"提示词全量拆解"'),
     ("favicon", 'http.favicon.hash:-1596753120 -http.title:"PentAGI"'),

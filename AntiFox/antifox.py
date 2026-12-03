@@ -33,7 +33,9 @@ from requests.packages.urllib3.exceptions import InsecureRequestWarning
 requests.packages.urllib3.disable_warnings(InsecureRequestWarning)
 
 # Configuration
-API_KEY = get_api_key()
+# Optionally hardcode your Shodan API key here, or leave empty to use $SHODAN_API_KEY
+API_KEY = ""
+API_KEY = get_api_key(API_KEY)
 SEARCHES = [
     ("page description (AntiFox)", 'http.html:"AI 驱动的自主渗透测试平台" -http.title:"ARTEX" -http.title:"自主渗透测试控制台"'),
     ("basic auth realm (probable)", '"realm="antifox'),

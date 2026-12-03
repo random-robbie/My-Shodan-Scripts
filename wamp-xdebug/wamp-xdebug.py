@@ -20,7 +20,9 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from common import get_api_key, open_output
 
-API_KEY = get_api_key()
+# Optionally hardcode your Shodan API key here, or leave empty to use $SHODAN_API_KEY
+API_KEY = ""
+API_KEY = get_api_key(API_KEY)
 SEARCH_FOR = 'title:"WAMPSERVER Homepage" country:"US"'
 FILE = "/?phpinfo=-1"
 session = requests.Session()

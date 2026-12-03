@@ -38,7 +38,9 @@ import requests
 import urllib3
 
 # Configuration
-API_KEY = get_api_key()
+# Optionally hardcode your Shodan API key here, or leave empty to use $SHODAN_API_KEY
+API_KEY = ""
+API_KEY = get_api_key(API_KEY)
 # Unique CSS class in the current Cairn UI build; appears in the <style>
 # block of every page the server serves, so Shodan indexes it.
 MARKER_QUERY = 'http.html:"reason-chip-running"'

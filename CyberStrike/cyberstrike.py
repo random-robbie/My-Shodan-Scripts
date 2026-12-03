@@ -24,7 +24,9 @@ from requests.packages.urllib3.exceptions import InsecureRequestWarning
 requests.packages.urllib3.disable_warnings(InsecureRequestWarning)
 
 # Configuration
-API_KEY = get_api_key()
+# Optionally hardcode your Shodan API key here, or leave empty to use $SHODAN_API_KEY
+API_KEY = ""
+API_KEY = get_api_key(API_KEY)
 SEARCHES = [
     ("theme preload script", 'http.html:"cs-theme-preload"'),
     ("page title on default ports", 'http.title:"CyberStrike" -http.title:"CyberStrikeAI" port:4096,4097,4098'),
