@@ -51,7 +51,7 @@ def check_default_creds(ip, port):
 
 
 def main():
-    api = shodan.Shodan(get_api_key())
+    api = shodan.Shodan(get_api_key(API_KEY))
     result = api.search(SEARCH_FOR)
     for service in result["matches"]:
         check_default_creds(service["ip_str"], str(service["port"]))

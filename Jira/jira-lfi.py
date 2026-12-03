@@ -127,7 +127,7 @@ def grab_file(IP, PORT, SCHEME, FILE_PATH):
 
 def main():
     # Setup the api
-    api = shodan.Shodan(get_api_key())
+    api = shodan.Shodan(get_api_key(API_KEY))
 
     # Perform the search
     result = api.search(SEARCH_FOR)

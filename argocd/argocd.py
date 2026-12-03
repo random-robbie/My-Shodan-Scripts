@@ -51,7 +51,7 @@ def grab_apps(ip, port):
 
 
 def main():
-    api = shodan.Shodan(get_api_key())
+    api = shodan.Shodan(get_api_key(API_KEY))
     result = api.search(SEARCH_FOR)
     for service in result["matches"]:
         grab_apps(service["ip_str"], str(service["port"]))

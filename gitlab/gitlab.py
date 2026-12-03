@@ -51,7 +51,7 @@ def check_version_api(ip, port):
 
 
 def main():
-    api = shodan.Shodan(get_api_key())
+    api = shodan.Shodan(get_api_key(API_KEY))
     result = api.search(SEARCH_FOR)
     for service in result["matches"]:
         check_version_api(service["ip_str"], str(service["port"]))

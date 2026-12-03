@@ -51,7 +51,7 @@ def check_config(ip, port):
 
 
 def main():
-    api = shodan.Shodan(get_api_key())
+    api = shodan.Shodan(get_api_key(API_KEY))
     result = api.search(SEARCH_FOR)
     for service in result["matches"]:
         check_config(service["ip_str"], str(service["port"]))
