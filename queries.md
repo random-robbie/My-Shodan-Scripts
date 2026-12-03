@@ -23,15 +23,20 @@ python3 docker/docker.py
 | `artex/artex.py` | `http.html:"3aC1db3gGU08O4UHbAt4J"` (backdoored build) and `port:8787 http.html:"ARTEX"` (all ARTEX consoles) |
 | `AutoCVE/autocve.py` | `http.title:"AutoCVE"` and `http.html:"Welcome to AutoCVE API"` |
 | `cairn/cairn.py` | `http.html:"reason-chip-running"` (current UI build) and `http.title:"Cairn" http.html:"cytoscape"` (all Cairn servers — bare `title:"Cairn"` also matches cairn.info) |
+| `chromadb/chromadb.py` | `port:8000 "chroma"` |
+| `comfyui/comfyui.py` | `http.title:"ComfyUI"` and `"comfyui" port:8188` |
 | `CyberStrikeAI/cyberstrikeai.py` | `http.title:"CyberStrikeAI"`, `http.favicon.hash:-1349384020,-1149488178,-1389405690`, `http.html:"brand-wordmark__core"` (renamed builds), `ssl.cert.subject.cn:"CyberStrikeAI"` and `"realm="cyberstrikeai` |
 | `Confluence/confluence.py` | `confluence` |
 | `CyberStrike/cyberstrike.py` | `http.html:"cs-theme-preload"` and `http.title:"CyberStrike" -http.title:"CyberStrikeAI" port:4096,4097,4098` |
+| `dify/dify.py` | `http.title:"Dify"` |
 | `docker/docker.py` | `port:2375 product:"Docker"` |
 | `etcd/etcd.py` | `port:"2379" product:"etcd"` |
 | `flowise/flowise.py` | `port:3000 http.html:"Flowise"` and `port:7860 http.title:"Langflow"` |
 | `gitlab/gitlab.py` | `http.title:"GitLab"` |
+| `gradio/gradio.py` | `http.favicon.hash:945408572` and `http.title:"Gradio"` |
 | `grafana/grafana.py` | `title:"Grafana" port:"443"` |
 | `GetSimpleCMS/cms.py` | `html:"GetSimple" country:"US" port:443` |
+| `gpt4all/gpt4all.py` | `port:4891 "/v1/models"` |
 | `Jaspersoft/jasper.py` | `title:"TIBCO Jaspersoft:" port:"443" 1970"` |
 | `Jenkins/jenkins.py` | `x-jenkins 200` |
 | `Jira/jira.py` | `http.component:jira` |
@@ -41,27 +46,32 @@ python3 docker/docker.py
 | `kubernetes/kubernetes.py` | `ssl:"company x"` — replace with the target company name |
 | `kafkaui/kafkaui.py` | `http.title:"Kafka UI"` |
 | `koboldcpp/koboldcpp.py` | `http.title:"KoboldAI"` (KoboldCpp / KoboldAI Lite UI) |
+| `librechat/librechat.py` | `http.title:"LibreChat"` |
 | `litellm/litellm.py` | `http.title:"LiteLLM"` |
 | `llamacpp/llamacpp.py` | `http.title:"llama.cpp"` and `port:8080 "llama" "completion"` (llama-server on its default port) |
 | `lmstudio/lmstudio.py` | `port:1234 "/v1/models"` |
 | `localai/localai.py` | `"LocalAI" port:8080` |
 | `minio/minio.py` | `product:"MinIO"` |
+| `mlflow/mlflow.py` | `http.title:"MLflow" port:5000` |
 | `n8n/n8n.py` | `port:5678 http.html:"n8n"` |
 | `nodered/nodered.py` | `http.title:"Node-RED"` |
 | `Nuxeo/nux.py` | `/nuxeo/ country:"US" port:"443"` |
 | `ollama/ollama.py` | `port:11434 http.html:"Ollama is running" country:"US"` |
 | `oodo/oodo.py` | `title:"odoo"` |
+| `openclaw/openclaw.py` | `http.title:"OpenClaw"`, `port:18789 "clawdbot"` and `port:18789 "auth_mode" "none"` |
 | `opencode/opencode.py` | `port:4096 http.html:"opencode"` and `port:4096 http.title:"OpenCode"` |
 | `openwebui/openwebui.py` | `http.title:"Open WebUI"` |
 | `op5/op5.py` | `title:"op5"` |
 | `openfire/openfire.py` | `title:"Openfire Admin Console"` |
 | `PentAGI/pentagi.py` | `http.title:"PentAGI"`, `http.favicon.hash:-1596753120`, `ssl.cert.issuer.cn:"PentAGI CA"` and `"realm="pentagi` |
 | `portainer/portainer.py` | `http.title:"Portainer"` |
+| `qdrant/qdrant.py` | `port:6333 "qdrant"` |
 | `rabbitmq/rabbitmq.py` | `product:"RabbitMQ" port:"15672"` |
 | `RedAmon/redamon.py` | `http.favicon.hash:964522141,-1953467025`, `http.title:"RedAmon"`, `http.html:"redamon-theme"` and `"realm="redamon` |
 | `ray/ray.py` | `port:8265 http.title:"Ray"` |
 | `retool/retool.py` | `http.html:"Retool"` |
 | `registry/registry.py` | `port:5000 "Docker-Distribution-API-Version"` |
+| `sdwebui/sdwebui.py` | `http.html:"stable-diffusion-webui" port:7860` |
 | `Shipyard/shipyard.py` | `title:"shipyard"` |
 | `simplehttp/simple.py` | `product:"SimpleHTTPServer"` |
 | `SonarQube/sonar.py` | `http.favicon.hash:1485257654` |
@@ -73,6 +83,7 @@ python3 docker/docker.py
 | `tomcat/tomcat-webinf.py` | `country:"US" org:"Amazon.com" product:"Apache Tomcat/Coyote JSP engine" os:"Windows 7 or 8"` |
 | `traefik/traefik.py` | `title:"Traefik"` |
 | `VulneratorAI/vulnerator.py` | `http.title:"Vulnerator Console"` |
+| `weaviate/weaviate.py` | `port:8080 "weaviate"` |
 | `weblogic/weblogic.py` | `product:"Oracle Weblogic" port:"7001" country:"US"` |
 | `Xalgorix/xalgorix.py` | `http.favicon.hash:248472114,770611025,-1852521790,-559517389`, `http.title:"Xalgorix"` and `http.html:"xalgorix.theme"` |
 | `wamp-xdebug/wamp-xdebug.py` | `title:"WAMPSERVER Homepage" country:"US"` |
