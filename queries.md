@@ -40,7 +40,11 @@ python3 docker/docker.py
 | `Kibana/kib.py` | `http.component:"kibana" port:"443" -country:cn,fr,se,es,sg` |
 | `kubernetes/kubernetes.py` | `ssl:"company x"` — replace with the target company name |
 | `kafkaui/kafkaui.py` | `http.title:"Kafka UI"` |
+| `koboldcpp/koboldcpp.py` | `http.title:"KoboldAI"` (KoboldCpp / KoboldAI Lite UI) |
 | `litellm/litellm.py` | `http.title:"LiteLLM"` |
+| `llamacpp/llamacpp.py` | `http.title:"llama.cpp"` and `port:8080 "llama" "completion"` (llama-server on its default port) |
+| `lmstudio/lmstudio.py` | `port:1234 "/v1/models"` |
+| `localai/localai.py` | `"LocalAI" port:8080` |
 | `minio/minio.py` | `product:"MinIO"` |
 | `n8n/n8n.py` | `port:5678 http.html:"n8n"` |
 | `nodered/nodered.py` | `http.title:"Node-RED"` |
@@ -65,6 +69,7 @@ python3 docker/docker.py
 | `splunk/splunk.py` | `title:"splunkd" org:"Amazon.com"` |
 | `splunk-info/splunk-info.py` | `splunkd port:"8000"` |
 | `Symfony/symfony.py` | `"X-Debug-Token-Link" port:443` |
+| `textgenwebui/textgenwebui.py` | `http.title:"Text generation web UI" port:7860` |
 | `tomcat/tomcat-webinf.py` | `country:"US" org:"Amazon.com" product:"Apache Tomcat/Coyote JSP engine" os:"Windows 7 or 8"` |
 | `traefik/traefik.py` | `title:"Traefik"` |
 | `VulneratorAI/vulnerator.py` | `http.title:"Vulnerator Console"` |

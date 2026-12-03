@@ -83,6 +83,12 @@ Every Shodan query used by these scripts is listed in [queries.md](queries.md) s
 | `retool/retool.py` | Searches Shodan for self-hosted Retool instances — internal tool builders wired directly into company databases. Findings saved to `cfg/`. |
 | `litellm/litellm.py` | Searches Shodan for LiteLLM proxies serving `/v1/models` without a key, exposing upstream LLM providers and potentially their API keys. Findings saved to `cfg/`. |
 | `openwebui/openwebui.py` | Searches Shodan for Open WebUI instances (`http.title:"Open WebUI"`) answering their config API unauthenticated — open signup lets anyone burn the host's GPU. Findings saved to `cfg/`. |
+| `llamacpp/llamacpp.py` | Searches Shodan for llama.cpp llama-server instances (`http.title:"llama.cpp"`) and pulls `/v1/models` plus `/props` unauthenticated — the loaded model, its file path and default generation settings. Findings saved to `cfg/`. |
+| `vllm/vllm.py` | Searches Shodan for exposed vLLM OpenAI-compatible servers on port 8000 and pulls `/v1/models` without a key — model listing on servers actively targeted by LLMjacking crews. Findings saved to `cfg/`. |
+| `koboldcpp/koboldcpp.py` | Searches Shodan for KoboldCpp / KoboldAI servers (`http.title:"KoboldAI"`, default port 5001) and pulls the model list without credentials. Findings saved to `cfg/`. |
+| `localai/localai.py` | Searches Shodan for LocalAI instances (`"LocalAI" port:8080`) and pulls `/v1/models` unauthenticated — a self-hosted drop-in replacement for the OpenAI API. Findings saved to `cfg/`. |
+| `lmstudio/lmstudio.py` | Searches Shodan for LM Studio servers (`port:1234 "/v1/models"`) and pulls the local model list without credentials. Findings saved to `cfg/`. |
+| `textgenwebui/textgenwebui.py` | Searches Shodan for text-generation-webui (oobabooga) instances (`http.title:"Text generation web UI" port:7860`) serving the OpenAI-compatible API unauthenticated. Findings saved to `cfg/`. |
 | `kafkaui/kafkaui.py` | Searches Shodan for exposed Kafka UI (Provectus) instances answering the clusters API unauthenticated — open access to every topic's data. Findings saved to `cfg/`. |
 | `grafanads/grafana-ds.py` | Searches Shodan for Grafana instances with anonymous access enabled and pulls `/api/datasources` — internal database hosts, users and sometimes passwords. Findings saved to `cfg/`. |
 | `argocd/argocd.py` | Searches Shodan for Argo CD instances with anonymous access and pulls the applications API — manifests embed Helm values, Git URLs and frequently credentials. Findings saved to `cfg/`. |
