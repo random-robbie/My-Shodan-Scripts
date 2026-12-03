@@ -12,7 +12,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from common import get_api_key, open_output
+from common import get_api_key, http_url, open_output
 
 # Optionally hardcode your Shodan API key here, or leave empty to use $SHODAN_API_KEY
 API_KEY = ""
@@ -31,7 +31,7 @@ def check_stats(ip, port):
     """Check whether the ComfyUI system stats API answers without a key."""
     print("[*] Testing: " + ip + " on Port: " + port + "[*]\n")
     try:
-        url = "http://" + ip + ":" + port + STATS_PATH
+        url = http_url(ip, port) + STATS_PATH
         headers = {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
             "Connection": "close",

@@ -37,7 +37,6 @@ python3 docker/docker.py
 | `grafana/grafana.py` | `title:"Grafana" port:"443"` |
 | `GetSimpleCMS/cms.py` | `html:"GetSimple" country:"US" port:443` |
 | `gpt4all/gpt4all.py` | `http.html:"gpt4all"` |
-| `invokeai/invokeai.py` | `http.title:"InvokeAI"` |
 | `Jaspersoft/jasper.py` | `title:"TIBCO Jaspersoft:" port:"443" 1970"` |
 | `Jenkins/jenkins.py` | `x-jenkins 200` |
 | `Jira/jira.py` | `http.component:jira` |
@@ -50,12 +49,11 @@ python3 docker/docker.py
 | `librechat/librechat.py` | `http.title:"LibreChat"` |
 | `litellm/litellm.py` | `http.title:"LiteLLM"` |
 | `llamacpp/llamacpp.py` | `http.title:"llama.cpp"` and `port:8080 "llama" "completion"` (llama-server on its default port) |
-| `lmstudio/lmstudio.py` | `http.title:"LM Studio"` |
 | `localai/localai.py` | `"LocalAI" port:8080` |
-| `mcp/mcp.py` | `http.html:"Model Context Protocol"`, `http.html:"mcp" "tools"` and `"/sse" "mcp"` |
+| `mcp/mcp.py` | `http.html:"Model Context Protocol"`, `http.html:"mcp-server"` and `http.html:"mcp" "tools"` (probe `/mcp` + `/sse`) |
 | `minio/minio.py` | `product:"MinIO"` |
-| `mlflow/mlflow.py` | `http.title:"MLflow" port:5000` |
-| `milvus/milvus.py` | `port:9091 "milvus"` |
+| `mlflow/mlflow.py` | `http.title:"MLflow" port:5000` (probe `/version`; in the wild MLflow 2.x/3.x hosts 404 every `/api/2.0/...` route) |
+| `milvus/milvus.py` | `http.html:"attu"` (Attu, the Milvus admin UI; `port:9091 "milvus"` matches Attu installs and proxies, not the Milvus REST API) |
 | `n8n/n8n.py` | `port:5678 http.html:"n8n"` |
 | `nodered/nodered.py` | `http.title:"Node-RED"` |
 | `Nuxeo/nux.py` | `/nuxeo/ country:"US" port:"443"` |
@@ -85,7 +83,6 @@ python3 docker/docker.py
 | `splunk-info/splunk-info.py` | `splunkd port:"8000"` |
 | `streamlit/streamlit.py` | `http.title:"Streamlit"` and `http.favicon.hash:-335242539` |
 | `Symfony/symfony.py` | `"X-Debug-Token-Link" port:443` |
-| `textgenwebui/textgenwebui.py` | `http.html:"text-generation-webui"` (title + port variants return 0) |
 | `tomcat/tomcat-webinf.py` | `country:"US" org:"Amazon.com" product:"Apache Tomcat/Coyote JSP engine" os:"Windows 7 or 8"` |
 | `traefik/traefik.py` | `title:"Traefik"` |
 | `VulneratorAI/vulnerator.py` | `http.title:"Vulnerator Console"` |

@@ -11,7 +11,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from common import get_api_key, open_output
+from common import get_api_key, http_url, open_output
 
 # Optionally hardcode your Shodan API key here, or leave empty to use $SHODAN_API_KEY
 API_KEY = ""
@@ -36,7 +36,7 @@ def check_schema(ip, port):
         "Accept": "application/json",
     }
     try:
-        url = "http://" + ip + ":" + port + SCHEMA_PATH
+        url = http_url(ip, port) + SCHEMA_PATH
         response = session.get(url, headers=headers, timeout=15, verify=False)
         if response.status_code == 200 and '"classes"' in response.text:
             with open_output(os.path.join(CFG_DIR, ip + "-weaviate.json"), "a") as fh:
@@ -44,7 +44,7 @@ def check_schema(ip, port):
             print("[*] Open Weaviate database Whooops.. [*]\n")
             return
         # Fall back to /v1/meta — version and module info unauthenticated.
-        url = "http://" + ip + ":" + port + META_PATH
+        url = http_url(ip, port) + META_PATH
         response = session.get(url, headers=headers, timeout=15, verify=False)
         if response.status_code == 200 and '"modules"' in response.text:
             with open_output(os.path.join(CFG_DIR, ip + "-weaviate-meta.json"), "a") as fh:

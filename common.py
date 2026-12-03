@@ -41,3 +41,9 @@ def open_output(path, mode="a"):
     if directory:
         os.makedirs(directory, exist_ok=True)
     return open(path, mode)
+
+
+def http_url(ip, port, path=""):
+    """Build an http:// URL, bracketing IPv6 literals (Shodan returns them bare)."""
+    host = f"[{ip}]" if ":" in str(ip) else str(ip)
+    return f"http://{host}:{port}{path}"

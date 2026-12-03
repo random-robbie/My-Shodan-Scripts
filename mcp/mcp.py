@@ -13,7 +13,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from common import get_api_key, open_output
+from common import get_api_key, http_url, open_output
 
 # Optionally hardcode your Shodan API key here, or leave empty to use $SHODAN_API_KEY
 API_KEY = ""
@@ -23,13 +23,13 @@ import requests
 
 # Configuration
 SEARCH_FOR = 'http.html:"Model Context Protocol"'
-MCP_PATH = "/mcp"
+MCP_PATHS = ("/mcp", "/sse")
 CFG_DIR = "cfg"
 session = requests.Session()
 
 
 def check_mcp(ip, port):
-    """Check whether an MCP transport answers at /mcp."""
+    """Check whether an MCP transport answers at /mcp or /sse."""
     print("[*] Testing: " + ip + " on Port: " + port + "[*]\n")
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
@@ -37,21 +37,25 @@ def check_mcp(ip, port):
         "Accept": "application/json, text/event-stream",
     }
     try:
-        url = "http://" + ip + ":" + port + MCP_PATH
-        # stream=True: only headers are read — never leaves an SSE stream open.
-        response = session.get(url, headers=headers, stream=True, timeout=15, verify=False)
-        ctype = response.headers.get("Content-Type", "")
-        if response.status_code == 200 and "text/event-stream" in ctype:
-            with open_output(os.path.join(CFG_DIR, ip + "-mcp.json"), "a") as fh:
-                fh.write(json.dumps({"transport": "/mcp", "status": 200, "content_type": ctype}) + "\n")
-            print("[*] Open MCP transport (SSE) Whooops.. [*]\n")
-        elif response.status_code in (405, 406):
-            with open_output(os.path.join(CFG_DIR, ip + "-mcp.json"), "a") as fh:
-                fh.write(json.dumps({"transport": "/mcp", "status": response.status_code}) + "\n")
-            print("[*] MCP transport present Whooops.. [*]\n")
-        else:
-            print("[*] No MCP transport at /mcp. [*]\n")
-        response.close()
+        for path in MCP_PATHS:
+            url = http_url(ip, port) + path
+            # stream=True: only headers are read — never leaves an SSE stream open.
+            response = session.get(url, headers=headers, stream=True, timeout=15, verify=False)
+            ctype = response.headers.get("Content-Type", "")
+            if response.status_code == 200 and "text/event-stream" in ctype:
+                with open_output(os.path.join(CFG_DIR, ip + "-mcp.json"), "a") as fh:
+                    fh.write(json.dumps({"transport": path, "status": 200, "content_type": ctype}) + "\n")
+                print("[*] Open MCP transport (SSE) Whooops.. [*]\n")
+                response.close()
+                return
+            if response.status_code in (405, 406):
+                with open_output(os.path.join(CFG_DIR, ip + "-mcp.json"), "a") as fh:
+                    fh.write(json.dumps({"transport": path, "status": response.status_code}) + "\n")
+                print("[*] MCP transport present Whooops.. [*]\n")
+                response.close()
+                return
+            response.close()
+        print("[*] No MCP transport found. [*]\n")
     except KeyboardInterrupt:
         sys.exit("Ctrl-c pressed ...")
     except Exception as e:

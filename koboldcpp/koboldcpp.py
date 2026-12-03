@@ -12,7 +12,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from common import get_api_key, open_output
+from common import get_api_key, http_url, open_output
 
 # Optionally hardcode your Shodan API key here, or leave empty to use $SHODAN_API_KEY
 API_KEY = ""
@@ -37,7 +37,7 @@ def check_models(ip, port):
         "Accept": "application/json",
     }
     try:
-        url = "http://" + ip + ":" + port + MODELS_PATH
+        url = http_url(ip, port) + MODELS_PATH
         response = session.get(url, headers=headers, timeout=15, verify=False)
         if response.status_code == 200 and '"object"' in response.text:
             with open_output(os.path.join(CFG_DIR, ip + "-koboldcpp.json"), "a") as fh:
@@ -45,7 +45,7 @@ def check_models(ip, port):
             print("[*] Open KoboldCpp server Whooops.. [*]\n")
             return
         # Fall back to the KoboldAI API model endpoint.
-        url = "http://" + ip + ":" + port + KOBOLD_PATH
+        url = http_url(ip, port) + KOBOLD_PATH
         response = session.get(url, headers=headers, timeout=15, verify=False)
         if response.status_code == 200 and '"result"' in response.text:
             with open_output(os.path.join(CFG_DIR, ip + "-koboldcpp.json"), "a") as fh:

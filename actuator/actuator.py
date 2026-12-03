@@ -12,7 +12,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from common import get_api_key, open_output
+from common import get_api_key, http_url, open_output
 
 # Optionally hardcode your Shodan API key here, or leave empty to use $SHODAN_API_KEY
 API_KEY = ""
@@ -35,7 +35,7 @@ def check_actuator(ip, port):
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
             "Connection": "close",
         }
-        base = "http://" + ip + ":" + port
+        base = http_url(ip, port)
         exposed = []
         for path in ENDPOINTS:
             response = session.get(base + path, headers=headers, timeout=15, verify=False)

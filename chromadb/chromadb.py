@@ -12,7 +12,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from common import get_api_key, open_output
+from common import get_api_key, http_url, open_output
 
 # Optionally hardcode your Shodan API key here, or leave empty to use $SHODAN_API_KEY
 API_KEY = ""
@@ -38,7 +38,7 @@ def check_collections(ip, port):
     }
     try:
         for path in (V1_PATH, V2_PATH):
-            url = "http://" + ip + ":" + port + path
+            url = http_url(ip, port) + path
             response = session.get(url, headers=headers, timeout=15, verify=False)
             if response.status_code == 200 and ('"name"' in response.text or '"id"' in response.text):
                 suffix = "v2" if path == V2_PATH else "v1"

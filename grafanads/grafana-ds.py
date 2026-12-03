@@ -11,7 +11,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from common import get_api_key, open_output
+from common import get_api_key, http_url, open_output
 
 # Optionally hardcode your Shodan API key here, or leave empty to use $SHODAN_API_KEY
 API_KEY = ""
@@ -36,7 +36,7 @@ def grab_datasources(ip, port):
             "Connection": "close",
             "Accept": "application/json",
         }
-        base = "http://" + ip + ":" + port
+        base = http_url(ip, port)
         ds = session.get(base + DATASOURCES_PATH, headers=headers, timeout=15, verify=False)
         if ds.status_code == 200 and "name" in ds.text:
             users = session.get(base + USERS_PATH, headers=headers, timeout=15, verify=False)

@@ -12,7 +12,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from common import get_api_key, open_output
+from common import get_api_key, http_url, open_output
 
 # Optionally hardcode your Shodan API key here, or leave empty to use $SHODAN_API_KEY
 API_KEY = ""
@@ -37,7 +37,7 @@ def check_server(ip, port):
         "Accept": "application/json",
     }
     try:
-        url = "http://" + ip + ":" + port + MODELS_PATH
+        url = http_url(ip, port) + MODELS_PATH
         response = session.get(url, headers=headers, timeout=15, verify=False)
         if response.status_code == 200 and '"object"' in response.text:
             with open_output(os.path.join(CFG_DIR, ip + "-llamacpp.json"), "a") as fh:
@@ -45,7 +45,7 @@ def check_server(ip, port):
             # llama-server also leaks the model file path and default
             # generation settings via /props.
             try:
-                props = session.get("http://" + ip + ":" + port + PROPS_PATH, headers=headers, timeout=15, verify=False)
+                props = session.get(http_url(ip, port) + PROPS_PATH, headers=headers, timeout=15, verify=False)
                 if props.status_code == 200 and "default_generation_settings" in props.text:
                     with open_output(os.path.join(CFG_DIR, ip + "-llamacpp-props.json"), "a") as fh:
                         fh.write(props.text + "\n")
