@@ -43,7 +43,7 @@ SEARCHES = [
     ("favicon", 'http.favicon.hash:%s -http.title:"CyberStrikeAI"' % FAVICONS),
     ("login wordmark (renamed builds)", 'http.html:"brand-wordmark__core" -http.title:"CyberStrikeAI" -http.favicon.hash:%s' % FAVICONS),
     ("certificate", 'ssl.cert.subject.cn:"CyberStrikeAI" -http.title:"CyberStrikeAI"'),
-    ("basic auth realm (probable)", '"realm=\\"cyberstrikeai'),
+    ("basic auth realm (probable)", '"realm="cyberstrikeai'),
 ]
 MARKERS = (b"CyberStrikeAI", b"brand-wordmark__core", b"c2.css", b"cyberstrike-theme")
 # AS398823 holds 236 pages titled CyberStrikeAI on 8444 that look like one

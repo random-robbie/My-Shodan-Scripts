@@ -97,6 +97,15 @@ Every Shodan query used by these scripts is listed in [queries.md](queries.md) s
 | `PentAGI/pentagi.py` | Searches Shodan for exposed PentAGI consoles (page title, favicon, `PentAGI CA` certificate, Basic auth realms) and confirms each host with the unauthenticated `/api/v1/info` endpoint; skips the AS398823 decoy fleet. Findings saved to `cfg/`. |
 | `AntiFox/antifox.py` | Searches Shodan for AntiFox consoles — the renamed ARTEX fork — by its Chinese page description (`AI 驱动的自主渗透测试平台`) and `antifox` Basic auth realms. Findings saved to `cfg/`. |
 | `opencode/opencode.py` | Searches Shodan for exposed OpenCode agent servers on port 4096 and probes `/api/info` and `/doc` — an answer without credentials means the AI coding agent (and the shell commands it runs) is reachable. Findings saved to `cfg/`. |
+| `AutoCVE/autocve.py` | Searches Shodan for exposed AutoCVE consoles (`http.title:"AutoCVE"`, `Welcome to AutoCVE API`) — agents that audit source code for new CVEs; the largest remaining exposed agentic framework (256 hosts). Findings saved to `cfg/`. |
+| `AgentZero/agent-zero.py` | Searches Shodan for exposed Agent Zero web UIs (title excluding `Sales`/`Admin Console` false positives) — a general-purpose agent in a Kali container with a built-in hacker profile, so exposure is one prompt away from offensive work. Findings saved to `cfg/`. |
+| `RedAmon/redamon.py` | Searches Shodan for exposed RedAmon pentest-platform consoles (favicons, title, `redamon-theme` script, page description, Basic auth realms). Findings saved to `cfg/`. |
+| `HexStrike/hexstrike.py` | Searches Shodan for exposed HexStrike MCP servers (`product:"HexStrike"`) and probes `/health` — an answer means anyone can drive ~150 security tools over the unauthenticated API. Findings saved to `cfg/`. |
+| `ARIA-X/aria-x.py` | Searches Shodan for exposed ARIA-X engagement consoles (title, `Server: ARIA-X/` banner, meta description) — an ARTEX/Cairn/PentAGI-derived engine on port 8787. Findings saved to `cfg/`. |
+| `Strix/strix.py` | Searches Shodan for exposed Strix consoles (`Strix Results` title, `StrixViewer` header) — agent teams in a Kali sandbox, used in the real Gambit card-theft campaign. Findings saved to `cfg/`. |
+| `CyberStrike/cyberstrike.py` | Searches Shodan for the other CyberStrike (`cs-theme-preload` theme marker, title on ports 4096–4098) — not to be confused with CyberStrikeAI. Findings saved to `cfg/`. |
+| `Xalgorix/xalgorix.py` | Searches Shodan for exposed Xalgorix dashboards (favicons, title, `xalgorix.theme` script) — an agent that re-exploits findings with no approval steps. Findings saved to `cfg/`. |
+| `VulneratorAI/vulnerator.py` | Searches Shodan for exposed Vulnerator AI consoles (`Vulnerator Console` title) — a Hermes-brain agent driving Kali and Playwright over MCP. Findings saved to `cfg/`. |
 | `actuator/actuator.py` | Searches Shodan for Spring Boot applications and probes `/actuator/env` (dumps database passwords and API keys) and `/actuator/heapdump` (parseable for credentials from memory). Findings saved to `cfg/`. |
 
 ### Network devices and CVEs

@@ -37,7 +37,7 @@ SEARCHES = [
     ("page title", 'http.title:"PentAGI" -http.title:"提示词全量拆解"'),
     ("favicon", 'http.favicon.hash:-1596753120 -http.title:"PentAGI"'),
     ("certificate", 'ssl.cert.issuer.cn:"PentAGI CA" -http.title:"PentAGI" -http.favicon.hash:-1596753120'),
-    ("basic auth realm (probable)", '"realm=\\"pentagi'),
+    ("basic auth realm (probable)", '"realm="pentagi'),
 ]
 MARKER = b"PentAGI"
 INFO_PATH = "/api/v1/info"

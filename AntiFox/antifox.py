@@ -36,7 +36,7 @@ requests.packages.urllib3.disable_warnings(InsecureRequestWarning)
 API_KEY = get_api_key()
 SEARCHES = [
     ("page description (AntiFox)", 'http.html:"AI 驱动的自主渗透测试平台" -http.title:"ARTEX" -http.title:"自主渗透测试控制台"'),
-    ("basic auth realm (probable)", '"realm=\\"antifox'),
+    ("basic auth realm (probable)", '"realm="antifox'),
 ]
 DESCRIPTION = "AI 驱动的自主渗透测试平台".encode("utf-8")
 MAX_PAGES = 20

@@ -17,11 +17,15 @@ python3 docker/docker.py
 
 | Script | Shodan query |
 |---|---|
-| `AntiFox/antifox.py` | `http.html:"AI 驱动的自主渗透测试平台"` (AntiFox description) and `"realm=\"antifox` |
+| `AgentZero/agent-zero.py` | `http.title:"Agent Zero"` (excluding `Sales` and `Admin Console` titles) |
+| `AntiFox/antifox.py` | `http.html:"AI 驱动的自主渗透测试平台"` (AntiFox description) and `"realm="antifox` |
+| `ARIA-X/aria-x.py` | `http.title:"ARIA-X · Engagement Console"`, `"Server: ARIA-X/` and `http.html:"autonomous security engagement control plane"` |
 | `artex/artex.py` | `http.html:"3aC1db3gGU08O4UHbAt4J"` (backdoored build) and `port:8787 http.html:"ARTEX"` (all ARTEX consoles) |
+| `AutoCVE/autocve.py` | `http.title:"AutoCVE"` and `http.html:"Welcome to AutoCVE API"` |
 | `cairn/cairn.py` | `http.html:"reason-chip-running"` (current UI build) and `http.title:"Cairn" http.html:"cytoscape"` (all Cairn servers — bare `title:"Cairn"` also matches cairn.info) |
-| `CyberStrikeAI/cyberstrikeai.py` | `http.title:"CyberStrikeAI"`, `http.favicon.hash:-1349384020,-1149488178,-1389405690`, `http.html:"brand-wordmark__core"` (renamed builds), `ssl.cert.subject.cn:"CyberStrikeAI"` and `"realm=\"cyberstrikeai` |
+| `CyberStrikeAI/cyberstrikeai.py` | `http.title:"CyberStrikeAI"`, `http.favicon.hash:-1349384020,-1149488178,-1389405690`, `http.html:"brand-wordmark__core"` (renamed builds), `ssl.cert.subject.cn:"CyberStrikeAI"` and `"realm="cyberstrikeai` |
 | `Confluence/confluence.py` | `confluence` |
+| `CyberStrike/cyberstrike.py` | `http.html:"cs-theme-preload"` and `http.title:"CyberStrike" -http.title:"CyberStrikeAI" port:4096,4097,4098` |
 | `docker/docker.py` | `port:2375 product:"Docker"` |
 | `etcd/etcd.py` | `port:"2379" product:"etcd"` |
 | `flowise/flowise.py` | `port:3000 http.html:"Flowise"` and `port:7860 http.title:"Langflow"` |
@@ -47,21 +51,25 @@ python3 docker/docker.py
 | `openwebui/openwebui.py` | `http.title:"Open WebUI"` |
 | `op5/op5.py` | `title:"op5"` |
 | `openfire/openfire.py` | `title:"Openfire Admin Console"` |
-| `PentAGI/pentagi.py` | `http.title:"PentAGI"`, `http.favicon.hash:-1596753120`, `ssl.cert.issuer.cn:"PentAGI CA"` and `"realm=\"pentagi` |
+| `PentAGI/pentagi.py` | `http.title:"PentAGI"`, `http.favicon.hash:-1596753120`, `ssl.cert.issuer.cn:"PentAGI CA"` and `"realm="pentagi` |
 | `portainer/portainer.py` | `http.title:"Portainer"` |
 | `rabbitmq/rabbitmq.py` | `product:"RabbitMQ" port:"15672"` |
+| `RedAmon/redamon.py` | `http.favicon.hash:964522141,-1953467025`, `http.title:"RedAmon"`, `http.html:"redamon-theme"` and `"realm="redamon` |
 | `ray/ray.py` | `port:8265 http.title:"Ray"` |
 | `retool/retool.py` | `http.html:"Retool"` |
 | `registry/registry.py` | `port:5000 "Docker-Distribution-API-Version"` |
 | `Shipyard/shipyard.py` | `title:"shipyard"` |
 | `simplehttp/simple.py` | `product:"SimpleHTTPServer"` |
 | `SonarQube/sonar.py` | `http.favicon.hash:1485257654` |
+| `Strix/strix.py` | `http.title:"Strix Results"` and `"StrixViewer` |
 | `splunk/splunk.py` | `title:"splunkd" org:"Amazon.com"` |
 | `splunk-info/splunk-info.py` | `splunkd port:"8000"` |
 | `Symfony/symfony.py` | `"X-Debug-Token-Link" port:443` |
 | `tomcat/tomcat-webinf.py` | `country:"US" org:"Amazon.com" product:"Apache Tomcat/Coyote JSP engine" os:"Windows 7 or 8"` |
 | `traefik/traefik.py` | `title:"Traefik"` |
+| `VulneratorAI/vulnerator.py` | `http.title:"Vulnerator Console"` |
 | `weblogic/weblogic.py` | `product:"Oracle Weblogic" port:"7001" country:"US"` |
+| `Xalgorix/xalgorix.py` | `http.favicon.hash:248472114,770611025,-1852521790,-559517389`, `http.title:"Xalgorix"` and `http.html:"xalgorix.theme"` |
 | `wamp-xdebug/wamp-xdebug.py` | `title:"WAMPSERVER Homepage" country:"US"` |
 
 ## Network devices and CVEs
@@ -80,6 +88,7 @@ python3 docker/docker.py
 | `grafanads/grafana-ds.py` | `title:"Grafana"` |
 | `Hermes/hermes.py` | `http.title:"Hermes Agent" port:9119` and `http.server:"HermesWebUI"` (port 8878) |
 | `harbor/harbor.py` | `http.title:"Harbor"` |
+| `HexStrike/hexstrike.py` | `product:"HexStrike"` |
 | `metabase/metabase.py` | `http.title:"Metabase"` |
 | `NetSuveillance/netsuv.py` | `title:"NETSurveillance WEB"` |
 | `nessus/nessus.py` | `title:"Nessus"` |
