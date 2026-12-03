@@ -20,7 +20,7 @@ import shodan
 import requests
 
 # Configuration
-SEARCH_FOR = 'port:4891 "/v1/models"'
+SEARCH_FOR = 'http.html:"gpt4all"'
 MODELS_PATH = "/v1/models"
 CFG_DIR = "cfg"
 session = requests.Session()

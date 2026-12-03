@@ -21,7 +21,7 @@ import shodan
 import requests
 
 # Configuration
-SEARCH_FOR = 'http.favicon.hash:945408572'
+SEARCH_FOR = 'http.title:"Gradio"'
 CONFIG_PATH = "/config"
 CFG_DIR = "cfg"
 session = requests.Session()

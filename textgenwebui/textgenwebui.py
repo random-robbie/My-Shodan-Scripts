@@ -21,7 +21,7 @@ import shodan
 import requests
 
 # Configuration
-SEARCH_FOR = 'http.title:"Text generation web UI" port:7860'
+SEARCH_FOR = 'http.html:"text-generation-webui"'
 MODELS_PATH = "/v1/models"
 CFG_DIR = "cfg"
 session = requests.Session()

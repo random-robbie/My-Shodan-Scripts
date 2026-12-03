@@ -21,7 +21,7 @@ import shodan
 import requests
 
 # Configuration
-SEARCH_FOR = 'port:6333 "qdrant"'
+SEARCH_FOR = 'port:6333 http.html:"qdrant"'
 COLLECTIONS_PATH = "/collections"
 CFG_DIR = "cfg"
 session = requests.Session()

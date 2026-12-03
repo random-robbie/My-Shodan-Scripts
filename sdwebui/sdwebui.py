@@ -21,7 +21,7 @@ import shodan
 import requests
 
 # Configuration
-SEARCH_FOR = 'http.html:"stable-diffusion-webui" port:7860'
+SEARCH_FOR = 'http.html:"txt2img"'
 MODELS_PATH = "/sdapi/v1/sd-models"
 CFG_DIR = "cfg"
 session = requests.Session()

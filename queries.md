@@ -33,10 +33,10 @@ python3 docker/docker.py
 | `etcd/etcd.py` | `port:"2379" product:"etcd"` |
 | `flowise/flowise.py` | `port:3000 http.html:"Flowise"` and `port:7860 http.title:"Langflow"` |
 | `gitlab/gitlab.py` | `http.title:"GitLab"` |
-| `gradio/gradio.py` | `http.favicon.hash:945408572` and `http.title:"Gradio"` |
+| `gradio/gradio.py` | `http.title:"Gradio"` (favicon hash 945408572 collides with FortiWeb — 132k false positives) |
 | `grafana/grafana.py` | `title:"Grafana" port:"443"` |
 | `GetSimpleCMS/cms.py` | `html:"GetSimple" country:"US" port:443` |
-| `gpt4all/gpt4all.py` | `port:4891 "/v1/models"` |
+| `gpt4all/gpt4all.py` | `http.html:"gpt4all"` |
 | `invokeai/invokeai.py` | `http.title:"InvokeAI"` |
 | `Jaspersoft/jasper.py` | `title:"TIBCO Jaspersoft:" port:"443" 1970"` |
 | `Jenkins/jenkins.py` | `x-jenkins 200` |
@@ -50,7 +50,7 @@ python3 docker/docker.py
 | `librechat/librechat.py` | `http.title:"LibreChat"` |
 | `litellm/litellm.py` | `http.title:"LiteLLM"` |
 | `llamacpp/llamacpp.py` | `http.title:"llama.cpp"` and `port:8080 "llama" "completion"` (llama-server on its default port) |
-| `lmstudio/lmstudio.py` | `port:1234 "/v1/models"` |
+| `lmstudio/lmstudio.py` | `http.title:"LM Studio"` |
 | `localai/localai.py` | `"LocalAI" port:8080` |
 | `mcp/mcp.py` | `http.html:"Model Context Protocol"`, `http.html:"mcp" "tools"` and `"/sse" "mcp"` |
 | `minio/minio.py` | `product:"MinIO"` |
@@ -69,13 +69,13 @@ python3 docker/docker.py
 | `openfire/openfire.py` | `title:"Openfire Admin Console"` |
 | `PentAGI/pentagi.py` | `http.title:"PentAGI"`, `http.favicon.hash:-1596753120`, `ssl.cert.issuer.cn:"PentAGI CA"` and `"realm="pentagi` |
 | `portainer/portainer.py` | `http.title:"Portainer"` |
-| `qdrant/qdrant.py` | `port:6333 "qdrant"` |
+| `qdrant/qdrant.py` | `port:6333 http.html:"qdrant"` |
 | `rabbitmq/rabbitmq.py` | `product:"RabbitMQ" port:"15672"` |
 | `RedAmon/redamon.py` | `http.favicon.hash:964522141,-1953467025`, `http.title:"RedAmon"`, `http.html:"redamon-theme"` and `"realm="redamon` |
 | `ray/ray.py` | `port:8265 http.title:"Ray"` |
 | `retool/retool.py` | `http.html:"Retool"` |
 | `registry/registry.py` | `port:5000 "Docker-Distribution-API-Version"` |
-| `sdwebui/sdwebui.py` | `http.html:"stable-diffusion-webui" port:7860` |
+| `sdwebui/sdwebui.py` | `http.html:"txt2img"` (A1111 UI tab marker) |
 | `Shipyard/shipyard.py` | `title:"shipyard"` |
 | `sillytavern/sillytavern.py` | `http.title:"SillyTavern"` |
 | `simplehttp/simple.py` | `product:"SimpleHTTPServer"` |
@@ -85,8 +85,7 @@ python3 docker/docker.py
 | `splunk-info/splunk-info.py` | `splunkd port:"8000"` |
 | `streamlit/streamlit.py` | `http.title:"Streamlit"` and `http.favicon.hash:-335242539` |
 | `Symfony/symfony.py` | `"X-Debug-Token-Link" port:443` |
-| `textgenwebui/textgenwebui.py` | `http.title:"Text generation web UI" port:7860` |
-| `tgi/tgi.py` | `http.html:"text-generation-inference" port:8080` |
+| `textgenwebui/textgenwebui.py` | `http.html:"text-generation-webui"` (title + port variants return 0) |
 | `tomcat/tomcat-webinf.py` | `country:"US" org:"Amazon.com" product:"Apache Tomcat/Coyote JSP engine" os:"Windows 7 or 8"` |
 | `traefik/traefik.py` | `title:"Traefik"` |
 | `VulneratorAI/vulnerator.py` | `http.title:"Vulnerator Console"` |

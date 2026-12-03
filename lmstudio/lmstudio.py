@@ -21,7 +21,7 @@ import shodan
 import requests
 
 # Configuration
-SEARCH_FOR = 'port:1234 "/v1/models"'
+SEARCH_FOR = 'http.title:"LM Studio"'
 MODELS_PATH = "/v1/models"
 CFG_DIR = "cfg"
 session = requests.Session()
