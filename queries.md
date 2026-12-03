@@ -103,6 +103,7 @@ python3 docker/docker.py
 | `androidcam/androidcam.py` | `title:"Android Webcam Server"` |
 | `boa/boa.py` | `Wireless Day/Night IP Camera` |
 | `cams/cams.py` | `has_screenshot:true port:554` |
+| `camshots/camshots.py` | `product:"Hikvision IP Camera" has_screenshot:true`, `product:"uc-httpd" has_screenshot:true`, `product:"D-Link/Airlink IP webcam http config" has_screenshot:true`, `product:"Boa Web Server" has_screenshot:true` and `product:"thttpd" has_screenshot:true` |
 | `engima2_*/` (cline, movies, stream, watching) | `title:'Open Webif'` |
 | `fos-streamer/fos.py` | `title:"FOS-Streaming panel by Tyfix"` |
 | `IP Webcam/ipwebcam.py` | `title:"IP Webcam"` |

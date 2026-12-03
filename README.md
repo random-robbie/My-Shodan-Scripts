@@ -140,6 +140,7 @@ Every Shodan query used by these scripts is listed in [queries.md](queries.md) s
 | `SecuritySpy/securityspy.py` | Searches Shodan for SecuritySpy camera servers. |
 | `androidcam/androidcam.py` | Searches Shodan for Android webcam servers with no authentication. |
 | `cams/cams.py` | Searches Shodan for open webcams with screenshots (`has_screenshot:true port:554`). |
+| `camshots/camshots.py` | Searches Shodan for the camera families indexed with screenshots (Hikvision, uc-httpd, D-Link/Airlink, Boa, thttpd) and probes their unauthenticated snapshot paths (`/onvif-http/snapshot`, `/image/jpeg.cgi`, `/snapshot.jpg`, …), confirming hits by JPEG magic bytes. Confirmed URLs saved to `cfg/camshots.cfg`; images are not downloaded. |
 | `tenvis/tenvis.py` | Searches Shodan for TENVIS IP cameras with live streams. |
 
 ## Author
