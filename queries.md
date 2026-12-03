@@ -37,6 +37,7 @@ python3 docker/docker.py
 | `grafana/grafana.py` | `title:"Grafana" port:"443"` |
 | `GetSimpleCMS/cms.py` | `html:"GetSimple" country:"US" port:443` |
 | `gpt4all/gpt4all.py` | `port:4891 "/v1/models"` |
+| `invokeai/invokeai.py` | `http.title:"InvokeAI"` |
 | `Jaspersoft/jasper.py` | `title:"TIBCO Jaspersoft:" port:"443" 1970"` |
 | `Jenkins/jenkins.py` | `x-jenkins 200` |
 | `Jira/jira.py` | `http.component:jira` |
@@ -51,13 +52,16 @@ python3 docker/docker.py
 | `llamacpp/llamacpp.py` | `http.title:"llama.cpp"` and `port:8080 "llama" "completion"` (llama-server on its default port) |
 | `lmstudio/lmstudio.py` | `port:1234 "/v1/models"` |
 | `localai/localai.py` | `"LocalAI" port:8080` |
+| `mcp/mcp.py` | `http.html:"Model Context Protocol"`, `http.html:"mcp" "tools"` and `"/sse" "mcp"` |
 | `minio/minio.py` | `product:"MinIO"` |
 | `mlflow/mlflow.py` | `http.title:"MLflow" port:5000` |
+| `milvus/milvus.py` | `port:9091 "milvus"` |
 | `n8n/n8n.py` | `port:5678 http.html:"n8n"` |
 | `nodered/nodered.py` | `http.title:"Node-RED"` |
 | `Nuxeo/nux.py` | `/nuxeo/ country:"US" port:"443"` |
 | `ollama/ollama.py` | `port:11434 http.html:"Ollama is running" country:"US"` |
 | `oodo/oodo.py` | `title:"odoo"` |
+| `oneapi/oneapi.py` | `http.title:"One API"` |
 | `openclaw/openclaw.py` | `http.title:"OpenClaw"`, `port:18789 "clawdbot"` and `port:18789 "auth_mode" "none"` |
 | `opencode/opencode.py` | `port:4096 http.html:"opencode"` and `port:4096 http.title:"OpenCode"` |
 | `openwebui/openwebui.py` | `http.title:"Open WebUI"` |
@@ -73,13 +77,16 @@ python3 docker/docker.py
 | `registry/registry.py` | `port:5000 "Docker-Distribution-API-Version"` |
 | `sdwebui/sdwebui.py` | `http.html:"stable-diffusion-webui" port:7860` |
 | `Shipyard/shipyard.py` | `title:"shipyard"` |
+| `sillytavern/sillytavern.py` | `http.title:"SillyTavern"` |
 | `simplehttp/simple.py` | `product:"SimpleHTTPServer"` |
 | `SonarQube/sonar.py` | `http.favicon.hash:1485257654` |
 | `Strix/strix.py` | `http.title:"Strix Results"` and `"StrixViewer` |
 | `splunk/splunk.py` | `title:"splunkd" org:"Amazon.com"` |
 | `splunk-info/splunk-info.py` | `splunkd port:"8000"` |
+| `streamlit/streamlit.py` | `http.title:"Streamlit"` and `http.favicon.hash:-335242539` |
 | `Symfony/symfony.py` | `"X-Debug-Token-Link" port:443` |
 | `textgenwebui/textgenwebui.py` | `http.title:"Text generation web UI" port:7860` |
+| `tgi/tgi.py` | `http.html:"text-generation-inference" port:8080` |
 | `tomcat/tomcat-webinf.py` | `country:"US" org:"Amazon.com" product:"Apache Tomcat/Coyote JSP engine" os:"Windows 7 or 8"` |
 | `traefik/traefik.py` | `title:"Traefik"` |
 | `VulneratorAI/vulnerator.py` | `http.title:"Vulnerator Console"` |
