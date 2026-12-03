@@ -19,7 +19,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from common import get_api_key, open_output
+from common import get_api_key, http_url, open_output
 
 # Optionally hardcode your Shodan API key here, or leave empty to use $SHODAN_API_KEY
 API_KEY = ""
@@ -44,8 +44,8 @@ class Colors:
 def test_dvr (IP,PORT,CC):
 	headers = {}
 
-	fullHost_1  =   "http://"+IP+":"+str(PORT)+"/device.rsp?opt=user&cmd=list"
-	host        =   "http://"+IP+":"+str(PORT)+"/"
+	fullHost_1  =   http_url(IP, str(PORT))+"/device.rsp?opt=user&cmd=list"
+	host        =   http_url(IP, str(PORT))+"/"
 
 
 	try:
@@ -98,7 +98,7 @@ def test_dvr (IP,PORT,CC):
 
 				cabeceras = [hdUsr, hdPass, hdRole]
 				text_file = open_output("cfg/DVR-Login.cfg", "a")
-				text_file.write("http://"+IP+":"+PORT+" - Username: "+str(_usuario)+" Password: "+str(_password)+" - Country: "+CC+"\n")
+				text_file.write(http_url(IP, PORT)+" - Username: "+str(_usuario)+" Password: "+str(_password)+" - Country: "+CC+"\n")
 				text_file.close()
 
 			tp.table(final_data, cabeceras, width=20)

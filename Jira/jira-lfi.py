@@ -23,7 +23,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from common import get_api_key, open_output
+from common import get_api_key, http_url, open_output
 
 # Optionally hardcode your Shodan API key here, or leave empty to use $SHODAN_API_KEY
 API_KEY = ""
@@ -89,7 +89,7 @@ def marker_for(file_path):
 def grab_file(IP, PORT, SCHEME, FILE_PATH):
     """Try both legacy URLs against one host and save it when the file comes back."""
     print("[*] Testing: " + IP + " on Port: " + PORT + "[*]\n")
-    base = SCHEME + "://" + IP + ":" + PORT
+    base = http_url(IP, PORT, scheme=SCHEME)
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
         "Connection": "close",

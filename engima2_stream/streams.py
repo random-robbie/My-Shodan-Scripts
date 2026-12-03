@@ -18,7 +18,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from common import get_api_key, open_output
+from common import get_api_key, http_url, open_output
 
 # Optionally hardcode your Shodan API key here, or leave empty to use $SHODAN_API_KEY
 API_KEY = ""
@@ -30,7 +30,7 @@ CHANNEL_ID = "1:0:1:F06:7D7:2:11A0000:0:0:0:"
 session = requests.Session()
 
 def test_stream (IP,CHANNEL_NAME,CHANNEL_ID):
-	stream = "http://"+IP+":8001/"+CHANNEL_ID+""
+	stream = http_url(IP, "8001", "/")+CHANNEL_ID+""
 	print ("[*] Testing stream: "+IP+" for "+CHANNEL_NAME+"  [*]")
 	cmd = "ffprobe -v quiet -print_format json -show_streams"
 	args = shlex.split(cmd)

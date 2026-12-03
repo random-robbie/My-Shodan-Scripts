@@ -17,7 +17,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from common import get_api_key, open_output
+from common import get_api_key, http_url, open_output
 
 # Optionally hardcode your Shodan API key here, or leave empty to use $SHODAN_API_KEY
 API_KEY = ""
@@ -29,9 +29,9 @@ def test_cam (IP,PORT,CC):
 	session = requests.Session()
 	print ("[*] Trying "+IP+" Country: "+CC+"")
 	if PORT == "443":
-		URL = "https://"+IP+":"+PORT+"/lang1/index.html"
+		URL = http_url(IP, PORT, scheme="https")+"/lang1/index.html"
 	else:
-		URL = "http://"+IP+":"+PORT+"/lang1/index.html"
+		URL = http_url(IP, PORT)+"/lang1/index.html"
 	headers = {"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:54.0) Gecko/20100101 Firefox/54.0","Connection":"close","Accept-Language":"en-US,en;q=0.5","Accept":"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8","Upgrade-Insecure-Requests":"1"}
 	try:
 		response = session.get(URL, headers=headers, auth=HTTPBasicAuth("admin","1111"))

@@ -7,7 +7,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from common import get_api_key, open_output
+from common import get_api_key, http_url, open_output
 
 # Optionally hardcode your Shodan API key here, or leave empty to use $SHODAN_API_KEY
 API_KEY = ""
@@ -29,7 +29,7 @@ def main():
         print(f"Found IP: {ip} on port: {port}")
 
         # Send a request to the local Ollama API
-        url = f'http://{ip}:{port}/api/generate'
+        url = http_url(ip, port) + "/api/generate"
         payload = {
             "model": "llama3.2",
             "prompt": "Why is the sky blue?"

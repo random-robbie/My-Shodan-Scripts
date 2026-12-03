@@ -17,7 +17,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from common import get_api_key, open_output
+from common import get_api_key, http_url, open_output
 
 # Optionally hardcode your Shodan API key here, or leave empty to use $SHODAN_API_KEY
 API_KEY = ""
@@ -36,15 +36,15 @@ def grab_file (IP,PORT,FILE):
 	print ("[*] Testing: "+IP+" on Port: "+PORT+"[*]\n")
 	try:
 		if PORT == "80":
-			URL = "http://"+IP+":"++""+FILE+""
+			URL = http_url(IP, PORT, FILE)
 			
 		if PORT == "443":
-			URL = "https://"+IP+""+FILE+""
+			URL = http_url(IP, "443", FILE, scheme="https")
 			
 		if PORT == "8443":
-			URL = "https://"+IP+""+FILE+""
+			URL = http_url(IP, "443", FILE, scheme="https")
 		else:
-			URL = "http://"+IP+":"+PORT+""+FILE+""
+			URL = http_url(IP, PORT, FILE)
 		
 		headers = {"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:54.0) Gecko/20100101 Firefox/54.0","Connection":"close","Accept-Language":"en-US,en;q=0.5","Accept":"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8","Upgrade-Insecure-Requests":"1"}
 		response = session.get(URL, headers=headers, timeout=15, verify=False)

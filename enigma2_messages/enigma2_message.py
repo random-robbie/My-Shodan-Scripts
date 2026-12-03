@@ -16,11 +16,11 @@ def send_message (IP,PORT,MESSAGE,ETYPE,TIMEOUT):
 	
 	
 	if PORT == "443":
-		url = "https://"+IP+":"+PORT+"/api/message"
+		url = http_url(IP, PORT, scheme="https")+"/api/message"
 	if PORT == "8443":
-		url = "https://"+IP+":"+PORT+"/api/message"
+		url = http_url(IP, PORT, scheme="https")+"/api/message"
 	else:
-		url = "http://"+IP+":"+PORT+"/api/message"
+		url = http_url(IP, PORT)+"/api/message"
 	try:
 		session = requests.Session()
 		paramsGet = {"text":""+MESSAGE+"","type":""+ETYPE+"","timeout":""+TIMEOUT+"","_":""}

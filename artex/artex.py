@@ -29,7 +29,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from common import get_api_key, open_output
+from common import get_api_key, http_url, open_output
 
 import shodan
 import requests
@@ -76,7 +76,7 @@ def check_console(ip, port, service):
     "no-answer" when the host does not respond.
     """
     scheme = "https" if (service.get("ssl") or port == "443") else "http"
-    url = scheme + "://" + ip + ":" + port + "/"
+    url = http_url(ip, port, "/", scheme=scheme)
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
         "Connection": "close",

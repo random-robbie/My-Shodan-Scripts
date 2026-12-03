@@ -37,7 +37,7 @@ python3 docker/docker.py
 | `grafana/grafana.py` | `title:"Grafana" port:"443"` |
 | `GetSimpleCMS/cms.py` | `html:"GetSimple" country:"US" port:443` |
 | `gpt4all/gpt4all.py` | `http.html:"gpt4all"` |
-| `Jaspersoft/jasper.py` | `title:"TIBCO Jaspersoft:" port:"443" 1970"` |
+| `Jaspersoft/jasper.py` | `http.title:"Jaspersoft"` (the old `title:"TIBCO Jaspersoft:" port:"443" 1970"` was malformed and returned 0) |
 | `Jenkins/jenkins.py` | `x-jenkins 200` |
 | `Jira/jira.py` | `http.component:jira` |
 | `Jira/jira-lfi.py` | `http.component:jira` |
@@ -68,9 +68,9 @@ python3 docker/docker.py
 | `PentAGI/pentagi.py` | `http.title:"PentAGI"`, `http.favicon.hash:-1596753120`, `ssl.cert.issuer.cn:"PentAGI CA"` and `"realm="pentagi` |
 | `portainer/portainer.py` | `http.title:"Portainer"` |
 | `qdrant/qdrant.py` | `port:6333 http.html:"qdrant"` |
-| `rabbitmq/rabbitmq.py` | `product:"RabbitMQ" port:"15672"` |
+| `rabbitmq/rabbitmq.py` | `port:"15672" "RabbitMQ"` |
 | `RedAmon/redamon.py` | `http.favicon.hash:964522141,-1953467025`, `http.title:"RedAmon"`, `http.html:"redamon-theme"` and `"realm="redamon` |
-| `ray/ray.py` | `port:8265 http.title:"Ray"` |
+| `ray/ray.py` | `port:8265` (probe `/api/version` filters for Ray) |
 | `retool/retool.py` | `http.html:"Retool"` |
 | `registry/registry.py` | `port:5000 "Docker-Distribution-API-Version"` |
 | `sdwebui/sdwebui.py` | `http.html:"txt2img"` (A1111 UI tab marker) |
@@ -105,7 +105,7 @@ python3 docker/docker.py
 | `dvr/dvr-login.py` | `html:"/login.rsp"` |
 | `gsoap/gsoap.py` | `gSOAP/2.8 country:us` |
 | `grafanads/grafana-ds.py` | `title:"Grafana"` |
-| `Hermes/hermes.py` | `http.title:"Hermes Agent" port:9119` and `http.server:"HermesWebUI"` (port 8878) |
+| `Hermes/hermes.py` | `http.title:"Hermes Agent" port:9119` (`http.server:"HermesWebUI"` returns 0 — dropped) |
 | `harbor/harbor.py` | `http.title:"Harbor"` |
 | `HexStrike/hexstrike.py` | `product:"HexStrike"` |
 | `metabase/metabase.py` | `http.title:"Metabase"` |
@@ -129,7 +129,7 @@ python3 docker/docker.py
 | `IPCAM/ipcam.py` | `Server: thttpd Basic realm="index.html"` |
 | `lilin/liln.py` | `WWW-Authenticate: Basic realm="Merit LILIN Ent. Co., Ltd."` |
 | `maygion/maygion.py` | `IPCamera_Logo` |
-| `mobotix/mobotix.py` | `http.component:"mobotix"` |
+| `mobotix/mobotix.py` | `http.html:"mobotix"` (`http.component:"mobotix"` returns 0) |
 | `netwave/netwave.py` | `Server: Netwave IP Camera` |
 | `SecuritySpy/securityspy.py` | `title:SecuritySpy` |
 | `tenvis/tenvis.py` | `GoAhead-Webs/2.5.0  realm="IPCamera"` |

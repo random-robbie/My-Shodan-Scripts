@@ -18,7 +18,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from common import get_api_key, open_output
+from common import get_api_key, http_url, open_output
 
 # Optionally hardcode your Shodan API key here, or leave empty to use $SHODAN_API_KEY
 API_KEY = ""
@@ -68,7 +68,7 @@ try:
 				CC = service['location']['country_name']
 				PORT = service['port']
 				port = str(PORT)
-				cam = 'http://'+IP+':'+port+'/videostream.asf?user=admin&password=admin'
+				cam = http_url(IP, port)+'/videostream.asf?user=admin&password=admin'
 				check1 = test_cam (IP,CC,cam)
 				
 				

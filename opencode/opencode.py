@@ -22,7 +22,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from common import get_api_key, open_output
+from common import get_api_key, http_url, open_output
 
 import shodan
 import requests
@@ -63,7 +63,7 @@ def iter_hits(api, query):
 def grab_file(IP, PORT, SCHEME, LABEL):
     """Probe the opencode API and save hosts that answer without credentials."""
     print("[*] Testing: " + IP + " on Port: " + PORT + " (" + LABEL + ")[*]\n")
-    base = SCHEME + "://" + IP + ":" + PORT
+    base = http_url(IP, PORT, scheme=SCHEME)
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
         "Connection": "close",

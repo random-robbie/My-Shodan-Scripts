@@ -20,7 +20,7 @@ import shodan
 import requests
 
 # Configuration
-SEARCH_FOR = 'product:"RabbitMQ" port:"15672"'
+SEARCH_FOR = 'port:"15672" "RabbitMQ"'
 OVERVIEW_PATH = "/api/overview"
 CFG_DIR = "cfg"
 session = requests.Session()

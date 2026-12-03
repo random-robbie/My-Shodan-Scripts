@@ -22,7 +22,7 @@ from common import get_api_key, http_url, open_output
 # Optionally hardcode your Shodan API key here, or leave empty to use $SHODAN_API_KEY
 API_KEY = ""
 API_KEY = get_api_key(API_KEY)
-SEARCH_FOR = 'port:8265 http.title:"Ray"'
+SEARCH_FOR = 'port:8265'
 VERIFY_PATH = "/api/version"
 CFG_DIR = "cfg"
 session = requests.Session()
